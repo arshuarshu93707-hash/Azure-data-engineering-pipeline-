@@ -1,0 +1,13 @@
+{
+  "name": "ls_public_api_rest",
+  "properties": {
+    "annotations": [],
+    "type": "RestService",
+    "typeProperties": {
+      "url": "https://api.example.com/",
+      "enableServerCertificateValidation": true,
+      "authenticationType": "Anonymous"
+    }
+  },
+  "type": "Microsoft.DataFactory/factories/linkedservices"
+}
