@@ -1,0 +1,92 @@
+{
+  "name": "df_PublicApi_Clean_And_Derive",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "parameters": {
+        "rawFolder": {
+          "type": "string"
+        },
+        "cleanFolder": {
+          "type": "string"
+        },
+        "watermarkColumn": {
+          "type": "string"
+        }
+      },
+      "sources": [
+        {
+          "dataset": {
+            "referenceName": "ds_ADLS_Gen2_Json",
+            "type": "DatasetReference",
+            "parameters": {
+              "directory": {
+                "value": "$rawFolder",
+                "type": "Expression"
+              },
+              "fileName": {
+                "value": "*.json",
+                "type": "Expression"
+              }
+            }
+          },
+          "name": "source1"
+        }
+      ],
+      "sinks": [
+        {
+          "dataset": {
+            "referenceName": "ds_ADLS_Gen2_Clean_Parquet",
+            "type": "DatasetReference",
+            "parameters": {
+              "directory": {
+                "value": "$cleanFolder",
+                "type": "Expression"
+              }
+            }
+          },
+          "name": "sink1"
+        }
+      ],
+      "transformations": [
+        {
+          "name": "filterValidRecords"
+        },
+        {
+          "name": "deduplicateRecords"
+        },
+        {
+          "name": "latestRecordPerId"
+        },
+        {
+          "name": "deriveLoadDate"
+        }
+      ],
+      "scriptLines": [
+        "parameters{",
+        "    rawFolder as string,",
+        "    cleanFolder as string,",
+        "    watermarkColumn as string",
+        "}",
+        "source(output(",
+        "          RecordId as string,",
+        "          LastModifiedDate as timestamp",
+        "     ), allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     ignoreNoFilesFound: false) ~> source1",
+        "source1 filter(!isNull(RecordId) && !isNull(LastModifiedDate)) ~> filterValidRecords",
+        "filterValidRecords window(over(RecordId), desc(LastModifiedDate), rowNumber = rowNumber()) ~> deduplicateRecords",
+        "deduplicateRecords filter(rowNumber == 1) ~> latestRecordPerId",
+        "latestRecordPerId derive(LoadDate = toDate(currentTimestamp())) ~> deriveLoadDate",
+        "deriveLoadDate sink(allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     format: 'parquet') ~> sink1"
+      ]
+    },
+    "folder": {
+      "name": "Incremental_load"
+    },
+    "annotations": []
+  },
+  "type": "Microsoft.DataFactory/factories/dataflows"
+}
