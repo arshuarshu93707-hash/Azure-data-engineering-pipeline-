@@ -1,0 +1,16 @@
+{
+  "name": "ds_AzureSql_Watermark",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_azure_sql_db",
+      "type": "LinkedServiceReference"
+    },
+    "annotations": [],
+    "type": "AzureSqlTable",
+    "typeProperties": {
+      "schema": "dbo",
+      "table": "PipelineWatermark"
+    }
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

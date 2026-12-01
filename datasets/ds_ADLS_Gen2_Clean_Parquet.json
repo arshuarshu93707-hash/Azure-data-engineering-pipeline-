@@ -1,0 +1,29 @@
+{
+  "name": "ds_ADLS_Gen2_Clean_Parquet",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_mrdp_rdata_adls_gen2",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "directory": {
+        "type": "string"
+      }
+    },
+    "annotations": [],
+    "type": "Parquet",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "folderPath": {
+          "value": "@dataset().directory",
+          "type": "Expression"
+        },
+        "fileSystem": "rawzone-rdata"
+      },
+      "compressionCodec": "snappy"
+    },
+    "schema": []
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ds_AzureSql_PublicApi_Target",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_azure_sql_db",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "schemaName": {
+        "type": "string"
+      },
+      "tableName": {
+        "type": "string"
+      }
+    },
+    "annotations": [],
+    "type": "AzureSqlTable",
+    "typeProperties": {
+      "schema": {
+        "value": "@dataset().schemaName",
+        "type": "Expression"
+      },
+      "table": {
+        "value": "@dataset().tableName",
+        "type": "Expression"
+      }
+    }
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}

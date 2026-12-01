@@ -1,0 +1,36 @@
+{
+  "name": "ds_ADLS_Gen2_Json",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_mrdp_rdata_adls_gen2",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "directory": {
+        "type": "string"
+      },
+      "fileName": {
+        "type": "string"
+      }
+    },
+    "annotations": [],
+    "type": "Json",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileName": {
+          "value": "@dataset().fileName",
+          "type": "Expression"
+        },
+        "folderPath": {
+          "value": "@dataset().directory",
+          "type": "Expression"
+        },
+        "fileSystem": "rawzone-rdata"
+      },
+      "encodingName": "UTF-8"
+    },
+    "schema": []
+  },
+  "type": "Microsoft.DataFactory/factories/datasets"
+}
